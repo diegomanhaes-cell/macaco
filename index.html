@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Google</title>
+    <!-- Inclui a biblioteca Tailwind CSS para estilização fácil e rápida -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Estilo personalizado para a fonte Inter e o corpo da página */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+        }
+
+        /* Animação para fazer o card tremer */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .shake-animation {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+
+    <!-- Container principal que centraliza todo o conteúdo -->
+    <div class="flex flex-col items-center p-6 sm:p-10">
+
+        <!-- Card de login principal e tela de sucesso -->
+        <div id="main-container" class="flex flex-col items-center justify-center">
+
+            <!-- Card de login -->
+            <div id="login-card" class="bg-white p-6 sm:p-10 rounded-2xl shadow-lg border border-gray-200 max-w-sm w-full">
+                
+                <!-- Logo do Google -->
+                <div class="flex justify-center mb-6">
+                    <svg width="75" height="24" viewBox="0 0 75 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12.9814 10.3734V13.6272H21.5791C21.4177 14.6548 21.0506 15.6825 20.3756 16.489C19.7005 17.2955 18.7758 17.9066 17.7289 18.2575L17.7282 18.2582L20.4491 20.3014C22.0911 18.6652 23.1091 16.4429 23.4764 14.1378C23.8437 11.8327 23.5186 9.47953 22.5284 7.37126C21.5381 5.26298 19.9234 3.51351 17.8541 2.37894C15.7847 1.24438 13.3512 0.785002 10.9167 1.07727C8.48227 1.36955 6.13689 2.40428 4.29827 4.02055C2.45964 5.63683 1.20625 7.76612 0.697842 10.1264C0.189437 12.4867 0.448575 14.9392 1.44243 17.0694C2.43628 19.1996 4.12079 20.9194 6.22304 21.9443C8.3253 22.9692 10.7423 23.2359 13.1118 22.7099C15.4812 22.1839 17.7277 20.8967 19.4674 19.0435C21.2071 17.1902 22.3486 14.862 22.7562 12.3719H12.9814V10.3734Z" fill="#4285F4"/>
+                    <path d="M10.9167 22.7099C8.94042 22.6176 7.03732 21.9213 5.51834 20.7061C4.00424 19.4908 2.92318 17.771 2.45071 15.8677L5.05609 13.8245C5.39958 14.8778 6.09632 15.8239 7.0423 16.5161C7.98828 17.2084 9.14175 17.6186 10.3343 17.7027C11.5268 17.7868 12.7297 17.5422 13.8058 16.994C14.8819 16.4457 15.789 15.6179 16.4011 14.6067C17.0132 13.5955 17.3197 12.4344 17.3087 11.2618C17.2977 10.0891 16.9701 8.93721 16.3579 7.92595C15.7457 6.91469 14.8519 6.08479 13.7745 5.53424C12.6972 4.9837 11.4913 4.73507 10.2929 4.82136C9.09455 4.90765 7.95473 5.33418 6.96024 6.05929L4.47192 4.02055C5.83681 2.80803 7.42602 1.94821 9.17122 1.51737C10.9164 1.08653 12.7533 1.0927 14.5029 1.53833C16.2524 1.98395 17.8693 2.86877 19.2064 4.0934C20.5435 5.31804 21.5544 6.83788 22.1465 8.52843C22.7386 10.219 22.8943 12.0298 22.597 13.7915C22.2996 15.5532 21.5562 17.1895 20.4491 18.5235C19.3419 19.8576 17.8929 20.8415 16.2163 21.3653L13.5958 20.3014L13.7431 20.3014C12.1158 20.3014 10.5516 19.8735 9.17417 19.0718L10.9167 22.7099Z" fill="#EA4335"/>
+                    <path d="M1.72481 12.3719C1.72481 13.5654 2.01633 14.7431 2.58525 15.8234L5.05609 13.8245C4.78913 13.1495 4.64654 12.3995 4.62916 11.6441C4.61179 10.8887 4.71965 10.1337 4.95689 9.42158L2.30825 7.46461C1.94821 8.35756 1.76106 9.30855 1.74109 10.2673C1.72111 11.2261 1.76878 12.185 1.88457 13.136C2.00037 14.0871 2.18349 15.0294 2.43393 15.9621C2.68437 16.8948 3.00171 17.8184 3.38595 18.7291L0.697842 10.1264C0.844782 10.5739 1.20625 11.2489 1.72481 12.3719Z" fill="#FBBC04"/>
+                    <path d="M22.7562 12.3719H12.9814V10.3734H22.7562V12.3719Z" fill="#34A853"/>
+                </svg>
+                </div>
+                
+                <!-- Título e subtítulo do formulário -->
+                <h1 class="text-2xl font-semibold text-center text-gray-800 mb-2">Fazer login</h1>
+                <p class="text-center text-gray-500 text-sm mb-6">Use sua Conta do Google</p>
+                
+                <!-- Container das telas de login (e-mail e senha) -->
+                <div id="login-container">
+                    <!-- Tela de e-mail -->
+                    <div id="email-screen">
+                        <form id="emailForm" class="space-y-4">
+                            <!-- Campo de e-mail ou telefone -->
+                            <div>
+                                <label for="email" class="sr-only">E-mail ou telefone</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200" placeholder="E-mail ou telefone">
+                            </div>
+                            
+                            <!-- Link para recuperar e-mail -->
+                            <div class="text-left">
+                                <a href="#" class="text-blue-600 hover:underline text-sm font-medium">Esqueceu o e-mail?</a>
+                            </div>
+
+                            <!-- Texto e link para criar conta -->
+                            <div class="text-left">
+                                <p class="text-gray-600 text-sm">Não está no seu computador? Use o modo visitante para fazer login de forma particular.</p>
+                                <a href="#" class="text-blue-600 hover:underline text-sm font-medium">Saiba mais sobre o uso do modo visitante</a>
+                            </div>
+
+                            <!-- Botões de ação -->
+                            <div class="flex justify-between items-center pt-4">
+                                <a href="#" class="text-blue-600 hover:underline text-sm font-medium">Criar conta</a>
+                                <button type="submit" class="bg-blue-600 text-white font-medium py-2 px-6 rounded-md hover:bg-blue-700 transition-colors duration-200">Próxima</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tela de senha (inicialmente oculta) -->
+                    <div id="password-screen" class="hidden">
+                        <div class="mb-4 flex items-center justify-center">
+                            <!-- Avatar de usuário simulado -->
+                            <div class="bg-blue-500 text-white w-10 h-10 rounded-full flex items-center justify-center text-lg font-bold mr-3">
+                                <span id="user-initial"></span>
+                            </div>
+                            <span id="user-email" class="text-gray-700 font-medium"></span>
+                        </div>
+                        
+                        <form id="passwordForm" class="space-y-4">
+                            <!-- Mensagem de erro para senha incorreta (inicialmente oculta) -->
+                            <div id="errorMessage" class="text-red-500 text-xs mt-2 mb-2 hidden">
+                                Senha incorreta. Tente novamente.
+                            </div>
+
+                            <!-- Campo de senha -->
+                            <div>
+                                <label for="password" class="sr-only">Senha</label>
+                                <input type="password" id="password" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors duration-200" placeholder="Digite sua senha">
+                            </div>
+
+                            <!-- Link para recuperar senha -->
+                            <div class="text-left">
+                                <a href="#" class="text-blue-600 hover:underline text-sm font-medium">Esqueceu a senha?</a>
+                            </div>
+
+                            <!-- Botões de ação da tela de senha -->
+                            <div class="flex justify-between items-center pt-4">
+                                <button type="button" id="back-button" class="text-blue-600 hover:underline text-sm font-medium">Voltar</button>
+                                <button type="submit" class="bg-blue-600 text-white font-medium py-2 px-6 rounded-md hover:bg-blue-700 transition-colors duration-200">Próxima</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tela de sucesso (inicialmente oculta) -->
+            <div id="success-screen" class="hidden bg-white p-6 sm:p-10 rounded-2xl shadow-lg border border-gray-200 max-w-sm w-full text-center">
+                <h2 class="text-3xl font-bold mb-4 text-gray-800">Parabéns!</h2>
+                <!-- IMAGEM A SER SUBSTITUÍDA -->
+                <img src="https://preview.redd.it/w0fu52c6a8t61.jpg?auto=webp&s=df45b3dd8b75890bb573b77a996b80fd74e082bc" alt="Macaco dando o dedo do meio" class="mx-auto rounded-lg shadow-md">
+            </div>
+        </div>
+
+        <!-- Rodapé com opções de idioma e ajuda -->
+        <div class="flex flex-col sm:flex-row justify-center items-center mt-6 text-sm text-gray-500 w-full max-w-sm">
+            <select class="bg-transparent border-none focus:outline-none text-center sm:text-left mb-2 sm:mb-0 sm:mr-4">
+                <option>Português (Brasil)</option>
+                <option>English (United States)</option>
+                <option>Español (España)</option>
+            </select>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:underline">Ajuda</a>
+                <a href="#" class="hover:underline">Privacidade</a>
+                <a href="#" class="hover:underline">Termos</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Obter referências para os elementos da interface
+        const mainContainer = document.getElementById('main-container');
+        const loginCard = document.getElementById('login-card');
+        const emailScreen = document.getElementById('email-screen');
+        const passwordScreen = document.getElementById('password-screen');
+        const successScreen = document.getElementById('success-screen'); // Novo elemento
+        const emailForm = document.getElementById('emailForm');
+        const passwordForm = document.getElementById('passwordForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const userEmailSpan = document.getElementById('user-email');
+        const userInitialSpan = document.getElementById('user-initial');
+        const backButton = document.getElementById('back-button');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Contador de tentativas de senha
+        let passwordAttempts = 0;
+
+        // Adiciona um listener para o envio do formulário de e-mail
+        emailForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+            const email = emailInput.value.trim();
+            
+            if (email) {
+                // Esconde a tela de e-mail
+                emailScreen.classList.add('hidden');
+                // Mostra a tela de senha
+                passwordScreen.classList.remove('hidden');
+
+                // Atualiza o e-mail do usuário na tela de senha
+                userEmailSpan.textContent = email;
+                // Exibe a primeira letra do e-mail como um avatar
+                userInitialSpan.textContent = email.charAt(0).toUpperCase();
+
+                // Limpa o campo de senha e reinicia o contador de tentativas
+                passwordInput.value = '';
+                passwordAttempts = 0;
+                
+            } else {
+                console.error('Por favor, insira seu e-mail ou telefone.');
+            }
+        });
+
+        // Adiciona um listener para o envio do formulário de senha
+        passwordForm.addEventListener('submit', function(event) {
+            event.preventDefault(); // Impede o recarregamento da página
+            const password = passwordInput.value.trim();
+            
+            passwordAttempts++;
+
+            // Se for a segunda tentativa (ou mais) OU a senha estiver correta, o login é bem-sucedido
+            if (passwordAttempts > 1 || password === '12345') {
+                // Login bem-sucedido: mostra a tela de sucesso
+                loginCard.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+                passwordInput.classList.remove('border-red-500', 'focus:ring-red-500');
+                successScreen.classList.remove('hidden');
+
+            } else {
+                // Se a senha estiver incorreta na primeira tentativa
+                console.error('Senha incorreta.');
+
+                // Ativa a animação de tremer no card
+                loginCard.classList.add('shake-animation');
+                // Mostra a mensagem de erro
+                errorMessage.classList.remove('hidden');
+                // Muda a cor da borda do input para vermelho
+                passwordInput.classList.add('border-red-500', 'focus:ring-red-500');
+
+                // Limpa o campo de senha para o usuário tentar novamente
+                passwordInput.value = '';
+
+                // Remove a animação após 500ms para permitir que ela seja ativada novamente
+                setTimeout(() => {
+                    loginCard.classList.remove('shake-animation');
+                }, 500);
+            }
+        });
+
+        // Adiciona um listener para o botão "Voltar"
+        backButton.addEventListener('click', function() {
+            // Esconde a tela de senha
+            passwordScreen.classList.add('hidden');
+            // Mostra a tela de e-mail
+            emailScreen.classList.remove('hidden');
+            
+            // Limpa o campo de senha e remove quaisquer estilos de erro
+            passwordInput.value = '';
+            errorMessage.classList.add('hidden');
+            passwordInput.classList.remove('border-red-500', 'focus:ring-red-500');
+            
+            // Reinicia o contador de tentativas ao voltar
+            passwordAttempts = 0;
+        });
+    </script>
+
+</body>
+</html>
